@@ -112,7 +112,7 @@ try {
     }
     $transactionStarted = false;
 
-    respondLoginStepTwo(200, 'Welcome back! You have successfully logged in.', [
+    respondLoginStepTwo(200, 'Welcome! You have successfully logged in.', [
         'user' => $payload,
         'authToken' => $authToken
     ]);

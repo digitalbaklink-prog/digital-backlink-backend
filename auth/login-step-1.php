@@ -123,7 +123,8 @@ if ($requestMethod === 'POST') {
                 echo json_encode([
                     'status' => 200,
                     'message' => 'OTP has been sent to your email.',
-                    'userId' => (int)$userId
+                    'userId' => (int)$userId,
+                    'email' => $recipient
                 ]);
             } catch (Throwable $error) {
                 error_log('Login OTP failed: ' . $error->getMessage());
