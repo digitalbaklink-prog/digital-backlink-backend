@@ -103,7 +103,7 @@ if ($requestMethod === 'POST') {
                 $mail->Subject = 'OTP for Authentication';
                 $mail->AltBody = 'Your Digital Backlink sign-in code is ' . $otp . '. It is valid for 10 minutes. If you did not request this code, please ignore this email or contact support.';
                 $mail->Body = '<!DOCTYPE html><html lang="en"><body style="font-family:Arial,sans-serif;text-align:center;padding:25px;color:#222">'
-                    . '<h2>Digital Backlink</h2><h3>Verify Your Identity</h3>'
+                    . '<img src="https://api.digitalbacklink.com/images/logo.png" alt="Digital Backlink" width="180" style="display:block;width:180px;max-width:100%;height:auto;margin:0 auto 20px;border:0;"><h3>Verify Your Identity</h3>'
                     . '<p>Use this one-time password to complete your sign-in. This code is valid for <strong>10 minutes</strong>.</p>'
                     . '<p style="font-size:28px;letter-spacing:4px;color:#0072C3;background:#EFF1F2;padding:15px">'
                     . substr($otp, 0, 3) . ' ' . substr($otp, 3) . '</p>'
