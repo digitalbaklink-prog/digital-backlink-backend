@@ -10,7 +10,6 @@ if ($requestMethod === 'POST') {
 
     if (!is_array($inputData) || !isset($inputData['username'], $inputData['password']) || !is_string($inputData['username']) || !is_string($inputData['password']) || trim($inputData['username']) === '' || $inputData['password'] === '') {
         $response = [
-            'success' => false,
             'status' => 400,
             'message' => 'Bad Request: No input data provided.'
         ];
@@ -27,7 +26,6 @@ if ($requestMethod === 'POST') {
 
     if (!$result) {
         $response = [
-            'success' => false,
             'status' => 500,
             'message' => 'Database error: ' . mysqli_error($conn)
         ];
@@ -38,7 +36,6 @@ if ($requestMethod === 'POST') {
 
     if (mysqli_num_rows($result) === 0) {
         $response = [
-            'success' => false,
             'status' => 404,
             'message' => 'User not found.'
         ];
@@ -52,7 +49,6 @@ if ($requestMethod === 'POST') {
 
         if ($accountStatus !== 1) {
             $response = [
-                'success' => false,
                 'status' => 403,
                 'message' => 'Your account is currently deactivated. Please contact an administrator for assistance.'
             ];
@@ -79,7 +75,6 @@ if ($requestMethod === 'POST') {
                     header('Retry-After: ' . $emailReservation['retry_after']);
                     http_response_code(429);
                     echo json_encode([
-                        'success' => false,
                         'status' => 429,
                         'message' => $emailReservation['reason']
                     ]);
@@ -126,15 +121,14 @@ if ($requestMethod === 'POST') {
 
                 http_response_code(200);
                 echo json_encode([
-                    'success' => true,
                     'status' => 200,
-                    'message' => 'OTP has been sent to your email.'
+                    'message' => 'OTP has been sent to your email.',
+                    'userId' => (int)$userId
                 ]);
             } catch (Throwable $error) {
                 error_log('Login OTP failed: ' . $error->getMessage());
                 http_response_code(500);
                 echo json_encode([
-                    'success' => false,
                     'status' => 500,
                     'message' => 'Unable to complete the OTP request. Please try again later.'
                 ]);
@@ -149,7 +143,6 @@ if ($requestMethod === 'POST') {
             }
         } else {
             $response = [
-                'success' => false,
                 'status' => 401,
                 'message' => 'Invalid credentials.'
             ];
@@ -159,7 +152,6 @@ if ($requestMethod === 'POST') {
     }
 } else {
     $response = [
-        'success' => false,
         'status' => 405,
         'message' => $requestMethod . ' Method Not Allowed',
     ];
