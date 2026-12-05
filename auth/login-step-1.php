@@ -102,12 +102,12 @@ if ($requestMethod === 'POST') {
                 $mail->isHTML(true);
                 $mail->Subject = 'OTP for Authentication';
                 $mail->AltBody = 'Your Digital Backlink sign-in code is ' . $otp . '. It is valid for 10 minutes. If you did not request this code, please ignore this email or contact support.';
-                $mail->Body = '<!DOCTYPE html><html lang="en"><body style="font-family:Arial,sans-serif;text-align:center;padding:25px;color:#222">'
-                    . '<img src="https://api.digitalbacklink.com/images/logo.png" alt="Digital Backlink" width="180" style="display:block;width:180px;max-width:100%;height:auto;margin:0 auto 20px;border:0;"><h3>Verify Your Identity</h3>'
-                    . '<p>Use this one-time password to complete your sign-in. This code is valid for <strong>10 minutes</strong>.</p>'
-                    . '<p style="font-size:28px;letter-spacing:4px;color:#0072C3;background:#EFF1F2;padding:15px">'
+                $mail->Body = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;family=SUSE:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></head><body style="font-family:SUSE,Arial,sans-serif;text-align:center;padding:25px;color:#222">'
+                    . '<img src="https://api.digitalbacklink.com/images/logo.png" alt="Digital Backlink" width="180" style="display:block;width:180px;max-width:100%;height:auto;margin:0 auto 20px;border:0;"><h3 style="font-family:SUSE,Arial,sans-serif;">Verify Your Identity</h3>'
+                    . '<p style="font-family:Poppins,Arial,sans-serif;">Use this one-time password to complete your sign-in. This code is valid for <strong>10 minutes</strong>.</p>'
+                    . '<p style="font-family:SUSE,Arial,sans-serif;font-size:28px;letter-spacing:4px;color:#0072C3;background:#EFF1F2;padding:15px">'
                     . substr($otp, 0, 3) . ' ' . substr($otp, 3) . '</p>'
-                    . '<p>If you did not request this code, please ignore this email or contact support.</p></body></html>';
+                    . '<p style="font-family:Poppins,Arial,sans-serif;">If you did not request this code, please ignore this email or contact support.</p></body></html>';
                 $mail->send();
                 $sent = true;
 
