@@ -76,7 +76,7 @@ try {
         'name' => $user['name'],
         'email' => $user['email'],
         'phone' => $user['phone'],
-        'type' => $user['type']
+        'type' => ucwords(str_replace('_', ' ', (string)$user['type']))
     ];
     $authToken = generateTokenFromPayload($payload);
     $tokenExpiresAt = date('Y-m-d H:i:s', time() + 86400);
@@ -113,7 +113,6 @@ try {
     $transactionStarted = false;
 
     respondLoginStepTwo(200, 'Welcome back! You have successfully logged in.', [
-        'next_screen' => 'home',
         'user' => $payload,
         'authToken' => $authToken
     ]);
