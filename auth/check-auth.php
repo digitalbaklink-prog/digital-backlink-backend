@@ -41,7 +41,7 @@ if ($requestMethod === 'GET') {
             "email" => $userRow['email'],
             "phone" => $userRow['phone'],
             "status" => (bool)$userRow['status'],
-            "type" => $userRow['type']
+            "type" => ucwords(str_replace('_', ' ', (string)$userRow['type']))
         ];
 
         $data = [
