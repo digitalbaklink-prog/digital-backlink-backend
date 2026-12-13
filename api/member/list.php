@@ -50,7 +50,7 @@ try {
         mysqli_free_result($countResult);
     }
 
-    $columns = '`id`, `name`, `profile_image`, `background_image`, `role`, `specialty`, `description`';
+    $columns = '`id`, `name`, `profile_image`, `background_image`, `role`, `specialty`, `linkedin`, `description`';
     if (!$isPublic) {
         $columns .= ', `email`, `phone`';
     }

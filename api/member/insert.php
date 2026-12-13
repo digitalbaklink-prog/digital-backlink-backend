@@ -59,6 +59,18 @@ if (($intent === 'add' || $input['email'] !== '') && !filter_var($input['email']
     $respond(400, 'Invalid email address.');
 }
 
+$linkedin = $input['linkedin'] ?? null;
+if ($linkedin !== null) {
+    if (!is_string($linkedin)) {
+        $respond(400, 'Invalid LinkedIn profile URL.');
+    }
+    $linkedin = trim($linkedin);
+    if ($linkedin !== '' && (!filter_var($linkedin, FILTER_VALIDATE_URL) ||
+        !preg_match('~^https://(?:[a-z0-9-]+\.)*linkedin\.com/in/[^/?#\s]+(?:[/?#]\S*)?$~i', $linkedin))) {
+        $respond(400, 'Invalid LinkedIn profile URL.');
+    }
+}
+
 $uploads = [];
 $extensions = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_WEBP => 'webp'];
 foreach (['profile' => 'image', 'background' => 'coverImage'] as $key => $alias) {
@@ -71,11 +83,11 @@ foreach (['profile' => 'image', 'background' => 'coverImage'] as $key => $alias)
         $bytes = file_get_contents($file['tmp_name']);
     } elseif (is_string($value) && preg_match('~^data:image/(jpeg|png|webp);base64,~i', $value, $match)) {
         $bytes = base64_decode(substr($value, strlen($match[0])), true);
-    } elseif ($intent === 'update' && is_string($value) && !str_starts_with($value, 'data:')) {
-        // The editor may send the existing image URL. Keep the database value.
+    } elseif ($value === '' || ($intent === 'update' && is_string($value) && !str_starts_with($value, 'data:'))) {
+        // An omitted image stays empty on add and keeps its existing value on update.
         continue;
     } else {
-        $respond(400, "$key image is required.");
+        $respond(400, "Invalid $key image.");
     }
     $info = $bytes && strlen($bytes) <= 5242880 ? @getimagesizefromstring($bytes) : false;
     if (!$info || !isset($extensions[$info[2]])) {
@@ -108,7 +120,7 @@ try {
         }
     }
 
-    $images = $old;
+    $images = $old + ['profile' => '', 'background' => ''];
     foreach ($uploads as $key => [$bytes, $extension]) {
         $dir = __DIR__ . "/images/$key";
         if (!is_dir($dir) && !@mkdir($dir, 0755, true) && !is_dir($dir)) {
@@ -126,6 +138,11 @@ try {
     $values[] = $images['profile'];
     $values[] = $images['background'];
     $set = 'name=?, `role`=?, specialty=?, email=?, phone=?, description=?, profile_image=?, background_image=?';
+    // Older clients may omit linkedin on update. An empty string explicitly clears it.
+    if ($intent === 'add' || $linkedin !== null) {
+        $set .= ', linkedin=?';
+        $values[] = $linkedin ?? '';
+    }
     if ($intent === 'add') {
         $stmt = $conn->prepare("INSERT INTO members SET $set");
     } else {
@@ -206,8 +223,5 @@ if ($intent === 'add') {
         }
     }
     $message .= $sent ? ' Welcome email sent.' : ' The welcome email could not be sent.';
-}
-if (!empty($input['linkedin'])) {
-    $message .= ' The LinkedIn URL was not saved because members has no LinkedIn column.';
 }
 $respond(200, $message);
