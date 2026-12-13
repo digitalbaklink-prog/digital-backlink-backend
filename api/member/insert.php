@@ -238,6 +238,8 @@ if ($intent === 'add') {
             }
         }
     }
-    $message .= $sent ? ' Welcome email sent.' : ' The welcome email could not be sent.';
+    if (!$sent) {
+        $message .= ' The welcome email could not be sent.';
+    }
 }
 $respond(200, $message);
