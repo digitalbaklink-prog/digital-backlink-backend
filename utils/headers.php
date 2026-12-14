@@ -17,15 +17,25 @@ session_set_cookie_params([
     'httponly' => true,
     'samesite' => 'None'
 ]);
-session_start();
+if (!defined('SKIP_SESSION') || !SKIP_SESSION) {
+    session_start();
+}
 $allowedOrigins = [
     'http://localhost:3000',
     'http://digitalbacklink.com',
     'https://digitalbacklink.com',
 ];
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+if (defined('REQUIRE_ALLOWED_ORIGIN') && REQUIRE_ALLOWED_ORIGIN
+    && !in_array($origin, $allowedOrigins, true)) {
+    http_response_code(403);
+    header('Content-Type: application/json');
+    echo json_encode(['status' => 403, 'message' => 'Request origin is not allowed.']);
+    exit;
+}
 if (in_array($origin, $allowedOrigins, true)) {
     header("Access-Control-Allow-Origin: $origin");
+    header('Vary: Origin', false);
 }
 header('Access-Control-Allow-Credentials: true');
 header('Access-Control-Allow-Methods: POST, GET, OPTIONS');
