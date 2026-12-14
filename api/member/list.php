@@ -8,7 +8,7 @@ $respond = function ($status, $message) {
     exit;
 };
 
-$isPublic = isset($_GET['isForm']) && $_GET['isForm'] === 'true';
+$isPublic = isset($_GET['showAll']) && $_GET['showAll'] === 'true';
 if (!$isPublic) {
     require __DIR__ . "/../../utils/middleware.php";
     $authResult = userAuthenticateRequest();
