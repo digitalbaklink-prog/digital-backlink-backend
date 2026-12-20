@@ -31,15 +31,22 @@ $page = $page === false ? 1 : $page;
 $offset = ($page - 1) * $limit;
 
 try {
-    $countResult = mysqli_query($conn, 'SELECT COUNT(*) AS `total` FROM `users`');
+    $countResult = mysqli_query($conn, "SELECT COUNT(*) AS `total`,
+            COUNT(CASE WHEN `status` = 1 THEN 1 END) AS `active`,
+            COUNT(CASE WHEN `status` = 0 THEN 1 END) AS `inactive`
+            FROM `users` WHERE `type` = 'employee'");
     if (!$countResult) {
         $respond(500, 'Unable to fetch users.');
     }
-    $totalUsers = (int) mysqli_fetch_assoc($countResult)['total'];
+    $counts = mysqli_fetch_assoc($countResult);
+    $totalUsers = (int) $counts['total'];
+    $activeUsers = (int) $counts['active'];
+    $inactiveUsers = (int) $counts['inactive'];
     mysqli_free_result($countResult);
 
     $sql = "SELECT `id`, `name`, `email`, `phone`, `status`, `type`
-            FROM `users` ORDER BY `id` ASC LIMIT $limit OFFSET $offset";
+            FROM `users` WHERE `type` = 'employee'
+            ORDER BY `id` ASC LIMIT $limit OFFSET $offset";
     $result = mysqli_query($conn, $sql);
     if (!$result) {
         $respond(500, 'Unable to fetch users.');
@@ -56,6 +63,8 @@ echo json_encode([
     'status' => 200,
     'message' => 'All users fetched.',
     'totalCount' => $totalUsers,
+    'activeCount' => $activeUsers,
+    'inactiveCount' => $inactiveUsers,
     'currentPage' => $page,
     'users' => $users,
 ]);
