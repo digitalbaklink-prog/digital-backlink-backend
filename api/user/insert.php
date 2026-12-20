@@ -128,20 +128,22 @@ try {
     $mail->Subject = 'Your Digital Backlink account has been created';
 
     $escape = fn($value) => htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-    $mail->Body = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"></head>'
-        . '<body style="font-family:Arial,sans-serif;color:#333"><div style="padding:20px">'
-        . '<h2>Welcome, ' . $escape($input['name']) . '</h2>'
+    $mail->Body = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">'
+        . '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;family=SUSE:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></head>'
+        . '<body style="font-family:Poppins,Arial,sans-serif;padding:25px;color:#222;line-height:1.6"><div style="max-width:560px;margin:auto">'
+        . '<img src="https://api.digitalbacklink.com/images/logo.png" alt="Digital Backlink" width="180" style="display:block;max-width:100%;height:auto;margin:0 auto 20px;border:0">'
+        . '<h2 style="font-family:SUSE,Arial,sans-serif;text-align:center;color:#0072C3">Welcome to the team!</h2>'
+        . '<p>Dear ' . $escape($input['name']) . ',</p>'
         . '<p>Your Digital Backlink employee account has been created successfully.</p>'
         . '<p>You can use either your email address or phone number as your username.</p>'
-        . '<p>Email: <strong>' . $escape($input['email']) . '</strong><br>'
-        . 'Phone: <strong>' . $escape($input['phone']) . '</strong><br>'
+        . '<p>Username: <strong>' . $escape($input['email']) . ' / ' . $escape($input['phone']) . '</strong><br>'
         . 'Password: <strong>' . $escape($plainPassword) . '</strong></p>'
         . '<p>Please keep your login details secure.</p>'
-        . '<p>Regards,<br>The Digital Backlink Team</p></div></body></html>';
-    $mail->AltBody = "Welcome, {$input['name']}!\n\nYour Digital Backlink employee account has been created successfully."
+        . '<p>Warm regards,<br><strong>The Digital Backlink Team</strong></p></div></body></html>';
+    $mail->AltBody = "Dear {$input['name']},\n\nYour Digital Backlink employee account has been created successfully."
         . "\nUse either your email address or phone number as your username."
-        . "\nEmail: {$input['email']}\nPhone: {$input['phone']}\nPassword: $plainPassword"
-        . "\n\nPlease keep your login details secure.\n\nRegards,\nThe Digital Backlink Team";
+        . "\nUsername: {$input['email']} / {$input['phone']}\nPassword: $plainPassword"
+        . "\n\nPlease keep your login details secure.\n\nWarm regards,\nThe Digital Backlink Team";
     $sent = $mail->send();
 } catch (Throwable $error) {
     error_log('Employee account email failed: ' . $error->getMessage());
