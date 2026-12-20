@@ -142,7 +142,7 @@ try {
     error_log('Feedback notification email failed: ' . $error->getMessage());
 }
 
-$message = 'Thank you for your feedback. Your submission has been saved successfully.';
+$message = 'Thank you for your feedback.';
 if (!$confirmationSent || !$notificationSent) {
     $message .= ' One or more notification emails could not be sent.';
 }
