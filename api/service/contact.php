@@ -87,8 +87,8 @@ $createMailer = static function (string $account) {
 
 try {
     $mail = $createMailer('NOREPLY');
-    // $mail->addAddress('contact.digitalbacklink@gmail.com', 'Digital Backlink');
-    $mail->addAddress('mreshmi099@gmail.com', 'Digital Backlink');
+    $mail->addAddress('contact.digitalbacklink@gmail.com', 'Digital Backlink');
+    // $mail->addAddress('mreshmi099@gmail.com', 'Digital Backlink');
     $mail->addReplyTo($input['email'], $input['name']);
     $mail->Subject = 'New website enquiry - Digital Backlink';
     $rows = '';
